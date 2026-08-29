@@ -1,0 +1,38 @@
+mode = "dark"
+
+# Skynet: smoked glass with high-contrast silver type.
+# Ice-cyan rim light over chrome and red-optic machines.
+
+accent = "#7ecfff"
+selection = "#1a2a40"
+muted = "#5c708c"
+
+background = "#0b1220"
+dark_background = "#070c16"
+darker_background = "#04080f"
+lighter_background = "#162033"
+
+foreground = "#e8f1fb"
+dark_foreground = "#7a8da8"
+light_foreground = "#f2f7fd"
+bright_foreground = "#f8fbff"
+
+# Specular white catching ice-cyan along the rim.
+hyprland_active_border = "rgba(f8fbffcc) rgba(7ecfffdd) 125deg"
+hyprland_inactive_border = "rgba(5c708c44)"
+
+red = "#ff7b8e"
+yellow = "#f5d78c"
+orange = "#f0a87c"
+green = "#6ed9b0"
+cyan = "#5eead4"
+blue = "#7ecfff"
+magenta = "#c9a8f0"
+brown = "#9a705c"
+
+bright_red = "#ff9eab"
+bright_yellow = "#ffe9b0"
+bright_green = "#9aebc8"
+bright_cyan = "#9af6ea"
+bright_blue = "#b3e4ff"
+bright_magenta = "#e0c8ff"

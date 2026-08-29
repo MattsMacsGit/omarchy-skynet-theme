@@ -1,0 +1,44 @@
+#!/bin/bash
+# Toggle Skynet red-optic glow. Called when an empty workspace is shown.
+# Wallpapers without an eyes-off pair are left alone.
+
+set -euo pipefail
+
+THEME_NAME=$(cat "$HOME/.local/state/omarchy/current/theme.name" 2>/dev/null || true)
+[[ $THEME_NAME == skynet ]] || exit 0
+
+LOCK="${XDG_RUNTIME_DIR:-/tmp}/skynet-eyes.lock"
+exec 9>"$LOCK"
+flock -n 9 || exit 0
+
+THEME="$HOME/.local/state/omarchy/current/theme"
+USER_THEME="$HOME/.config/omarchy/themes/skynet"
+OFF_DIR="$THEME/eyes-off"
+[[ -d $OFF_DIR ]] || OFF_DIR="$USER_THEME/eyes-off"
+ON_DIR="$THEME/backgrounds"
+[[ -d $ON_DIR ]] || ON_DIR="$USER_THEME/backgrounds"
+
+STATE_FILE="$HOME/.local/state/omarchy/skynet-eyes-state"
+CURRENT_LINK="$HOME/.local/state/omarchy/current/background"
+
+current=$(readlink -f "$CURRENT_LINK" 2>/dev/null || true)
+[[ -n $current && -f $current ]] || exit 0
+
+base=$(basename "$current")
+off="$OFF_DIR/$base"
+on="$ON_DIR/$base"
+[[ -f $off && -f $on ]] || exit 0
+
+mkdir -p "$(dirname "$STATE_FILE")"
+state=$(cat "$STATE_FILE" 2>/dev/null || echo on)
+
+if [[ $state == on ]]; then
+  next=off
+  target=$off
+else
+  next=on
+  target=$on
+fi
+
+printf '%s\n' "$next" >"$STATE_FILE"
+omarchy-shell -q background set "$target" || true
